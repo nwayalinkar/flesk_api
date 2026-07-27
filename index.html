@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Breed Finder</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        form {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: #1e293b;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        button, .home-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background-color: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .img-container {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 16px;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 50vh;
+            border-radius: 12px;
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐶 Dog Breed Finder</h1>
+    <form action="/" method="POST">
+        <input type="text" name="breed" placeholder="Enter breed (e.g. husky, pug)" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Name: {{ current_breed }}</h2>
+
+    <div class="img-container">
+        {% if image_url %}
+            <img src="{{ image_url }}" alt="Dog Photo">
+        {% else %}
+            <p class="error-msg">No image found for this breed. Try "hound", "beagle", or "boxer"!</p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="/" class="home-btn">Get Random Dog</a>
+</body>
+</html>
