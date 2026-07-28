@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Explorer</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .img-container {
+            margin-top: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .error-msg {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>{{ current_breed }}</h2>
+    <form action="/" method="GET">
+        <input type="text" name="breed" placeholder="Enter breed (e.g. husky)">
+        <button type="submit">Search</button>
+        <a href="/"><button type="button">Random Dog</button></a>
+    </form>
+    <div class="img-container">
+        {% if error_msg %}
+        <p class="error-msg">{{ error_msg }}</p>
+        {% elif image_url %}
+        <img src="{{ image_url }}" alt="{{ current_breed }}">
+        {% endif %}
+    </div>
+</body>
+
+</html>
